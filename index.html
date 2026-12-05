@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#fcfbf9">
+  <title>75SOFT</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            stone: { 850: '#1c1917', 950: '#0c0a09' },
+            sage: { 500: '#587a64', 600: '#44614e', 750: '#2d3f33' }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="h-full bg-[#fcfbf9] dark:bg-stone-950 text-stone-900 dark:text-stone-100 flex flex-col antialiased transition-colors duration-300" x-data="appData()" x-init="init()">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-[#fcfbf9]/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <span class="text-xs uppercase tracking-widest font-bold px-2 py-0.5 rounded bg-sage-500/10 text-sage-600 dark:text-sage-400 border border-sage-500/20">75SOFT</span>
+      <h1 class="text-base font-bold tracking-tight" x-text="activeTab === 'today' ? 'Daily Protocol' : (activeTab === 'workouts' ? 'Training & Timer' : 'Progress & PBs')"></h1>
+    </div>
+    <div class="flex items-center space-x-2">
+      <button @click="toggleDarkMode()" class="p-2 rounded-full hover:bg-stone-200 dark:hover:bg-stone-800 transition text-stone-600 dark:text-stone-400" aria-label="Toggle Theme">
+        <svg x-show="!darkMode" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.35
